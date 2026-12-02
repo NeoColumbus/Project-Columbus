@@ -1,0 +1,28 @@
+name: Provision private review desk
+on: workflow_dispatch
+permissions: {}
+jobs:
+  seal:
+    if: github.ref == 'refs/heads/main' && github.actor == 'NeoColumbus'
+    runs-on: ubuntu-latest
+    steps:
+      - run: python -m pip install --quiet PyNaCl==1.6.0
+      - name: Seal existing review credential for the private repository only
+        shell: python
+        env:
+          REVIEW: ${{ secrets.FIELD_REVIEW_TOKEN }}
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          import base64, hashlib, hmac, os, pathlib
+          from nacl.public import PublicKey, SealedBox
+          secret = os.environ['REVIEW']
+          if not secret:
+              assert os.environ['CF'], 'Review credential unavailable'
+              secret = hmac.new(os.environ['CF'].strip().encode(), b'full-city-private-intake/review/v1', hashlib.sha256).hexdigest()
+          key = PublicKey(base64.b64decode('VrjpK61IhNf3zAZfDLegF116OZedcuUxN/ikGGUkxy8='))
+          pathlib.Path('sealed.txt').write_text(base64.b64encode(SealedBox(key).encrypt(secret.encode())).decode())
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-private-desk
+          path: sealed.txt
+          retention-days: 1

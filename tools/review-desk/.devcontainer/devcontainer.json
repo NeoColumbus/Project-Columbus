@@ -1,0 +1,14 @@
+{
+  "name": "Full City private review",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "NeoColumbus/Project-Columbus": { "permissions": { "actions": "write" } }
+      }
+    }
+  },
+  "forwardPorts": [8743],
+  "portsAttributes": { "8743": { "label": "Private field review", "onAutoForward": "openBrowser" } },
+  "postStartCommand": "nohup node server.mjs >/tmp/full-city-desk.log 2>&1 </dev/null &"
+}
