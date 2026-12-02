@@ -23,7 +23,7 @@ try {
     const last = Date.parse(health.lastRetentionAt);
     const retention = Number.isFinite(last) && Date.now()-last < 36*3600000 ? 'heartbeat current' : 'heartbeat missing or overdue';
     const attention = summary.candidates + summary.quarantine > 0 || retention !== 'heartbeat current';
-    const body = `Private intake operations only; not field participation or proof.\n\nCandidates: ${summary.candidates}\nQuarantine: ${summary.quarantine}\nOldest pending: ${summary.oldestPendingAt || 'none'}\nRetention: ${retention}\nRecords past retention cutoff: ${health.overdueRecords}\n\nReview privately. No report contents are included here.`;
+    const body = `Private intake operations only; not field participation or proof.\n\nCandidates: ${summary.candidates}\nQuarantine: ${summary.quarantine}\nOldest pending: ${summary.oldestPendingAt || 'none'}\nRetention: ${retention}\nRecords past retention cutoff: ${health.overdueRecords}\n\n[Open private review desk](https://github.com/NeoColumbus/Project-Columbus-review#field-review). No report contents are included here.`;
     const gh = async (path, method='GET', data) => {
       const r=await fetch('https://api.github.com/repos/NeoColumbus/Project-Columbus'+path,{method,headers:{authorization:`Bearer ${process.env.GH_OPERATIONS_TOKEN}`,accept:'application/vnd.github+json','content-type':'application/json'},body:data?JSON.stringify(data):undefined,redirect:'error',signal:AbortSignal.timeout(15000)});
       if(!r.ok) throw new Error(`Operations notification failed: HTTP ${r.status}.`);

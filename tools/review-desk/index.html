@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private field review | Full City Columbus</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:48rem;padding:1rem;color:#102332;background:#f5efe4;font:1rem/1.5 system-ui}h1{font-size:2rem}article{border-top:4px solid;padding:1rem 0}label,small{display:block;margin:.6rem 0}input:not([type=checkbox]),textarea,button{width:100%;font:inherit;padding:.65rem;border:1px solid}button{background:#113045;color:white;font-weight:bold}button:disabled{opacity:.6}output{display:block;overflow-wrap:anywhere;font-weight:bold}a{color:#174762}</style>
+<main><small>FULL CITY COLUMBUS / PRIVATE</small><h1>Field review</h1><output role="status" id="status">Opening the private queue…</output><div id="queue"></div></main>
+<script nonce="DESK_NONCE" type="module">
+const status=document.querySelector('#status'),queue=document.querySelector('#queue');
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'x-desk-ticket':'DESK_NONCE','content-type':'application/json'},body:body&&JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.message||'Request failed.');return data;}
+const labels={kind:'Category',place:'Place',break:"What's missing?",line:'Public summary',proof:'Public evidence URL'};
+function el(type,text,parent){const e=document.createElement(type);e.textContent=text;parent.append(e);return e;}
+try{
+const rows=await api('/queue');status.textContent=rows.length?rows.length+' awaiting review.':'Nothing awaiting review.';
+for(const row of rows){const card=el('article','',queue);el('h2',row.report.place,card);el('p',[row.status,...row.flags].join(' / '),card);
+const form=el('form','',card),inputs={};
+for(const [key,title] of Object.entries(labels)){const l=el('label',title,form),field=el(key==='break'?'textarea':'input','',l);field.value=row.report[key];field.required=true;if(key==='proof')field.type='url';inputs[key]=field;}
+const link=el('a','Open evidence in a new tab',form);link.target='_blank';link.rel='noopener noreferrer';function evidence(){let u;try{u=new URL(inputs.proof.value)}catch{}link.hidden=!u||!['http:','https:'].includes(u.protocol)||!!(u.username||u.password);link.href=link.hidden?'#':u.href;}inputs.proof.oninput=evidence;evidence();
+const reason=el('textarea','',el('label','Correction note (required for flagged or edited reports)',form));reason.minLength=10;reason.maxLength=500;
+const check=el('input','',el('label','I checked the evidence and approve this text for public release. ',form));check.type='checkbox';check.required=true;
+const go=el('button','Release to Proof Wall',form),result=el('output','',card);result.setAttribute('role','status');
+form.onsubmit=async ev=>{ev.preventDefault();const report=Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value]));if((row.status==='quarantine'||Object.keys(report).some(k=>report[k]!==row.report[k]))&&reason.value.trim().length<10){reason.focus();result.textContent='Explain the correction in at least ten characters.';return;}
+go.disabled=true;result.textContent='Re-screening and publishing…';try{result.textContent=(await api('/release',{id:row.id,stamp:row.stamp,report,reason:reason.value,checked:check.checked})).message;}catch(e){result.textContent=e.message+' Reload the queue before retrying.';}};
+}
+}catch(e){status.textContent=e.message;}
+</script></html>
