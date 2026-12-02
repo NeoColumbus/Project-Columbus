@@ -1,0 +1,31 @@
+name: Field card email alerts
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: field-card-email
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notify project mailbox
+        env:
+          FIELD_ALERT_MAILBOX: ${{ vars.FIELD_ALERT_MAILBOX }}
+          FIELD_ALERT_START: ${{ vars.FIELD_ALERT_START }}
+          FIELD_ALERT_APP_PASSWORD: ${{ secrets.FIELD_ALERT_APP_PASSWORD }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "$FIELD_ALERT_APP_PASSWORD" || -z "$FIELD_ALERT_MAILBOX" || -z "$FIELD_ALERT_START" ]]; then
+            echo "::notice::Email alerts not enabled: mailbox configuration incomplete."
+            exit 0
+          fi
+          python3 tools/mail-field-alerts.py
