@@ -342,10 +342,10 @@
   function setScanContext() {
     const hints = [query.get("kind"), query.get("asset"), query.get("source")].filter(Boolean).map(value => value.toLowerCase());
     const contexts = [
-      [/transit|cota|bus|stop-is-a-room/, "Transit", "Transit signal", "The stop is a room. Put a real stop beside the service research.", "../work/#transit", "Open transit work", "Audit a stop"],
-      [/machine|data.center|tribute/, "Machine", "Infrastructure signal", "Water, power, land. Follow the sources behind the civic dividend.", "../work/#ai", "Open infrastructure work", "Name a site"],
-      [/dead.wall/, "Dead Wall", "Dead wall signal", "Name the frontage and what it takes from the street. A lead is enough to start.", "#field-card", "Make a field lead", "Report a dead wall"],
-      [/neighborhood|fragment/, "Neighborhood", "Neighborhood signal", "Put a place and its missing piece on record.", "#field-card", "Name the fragment", "Name your place"]
+      [/transit|cota|bus|stop-is-a-room/, "Transit", "Transit signal", "Which stop do you use? Tell us what it is like to get there or wait for the bus.", "../work/#transit", "Open transit work", "Audit a stop"],
+      [/machine|data.center|tribute/, "Machine", "Infrastructure signal", "Know of a data center proposal nearby? Name the site. A link to a public plan or meeting notice helps.", "../work/#ai", "Open infrastructure work", "Name a site"],
+      [/dead.wall/, "Dead Wall", "Dead wall signal", "Which stretch of wall? Name the nearest corner and tell us what walking past it is like.", "#field-card", "Make a field lead", "Report a dead wall"],
+      [/neighborhood|fragment/, "Neighborhood", "Neighborhood signal", "Think of one corner you know well. What works there, or what would you change?", "#field-card", "Name the fragment", "Name your place"]
     ];
     const numberedKinds = { '001': 'neighborhood', '002': 'neighborhood', '003': 'neighborhood', '004': 'neighborhood', '005': 'machine', '006': 'dead wall', '007': 'transit', '008': 'neighborhood' };
     const context = hints.map(hint => {

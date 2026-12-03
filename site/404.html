@@ -49,11 +49,13 @@
       a {
         color: var(--amber);
       }
-      body { background:#f3eee4; color:#102936; text-align:left; }
+      body { background:#061620; color:var(--bone); text-align:left; }
       main { width:min(100%,44rem); border-top:2px solid #102936; padding-block:32px; }
-      h1 { line-height:.98; font-size:52px; } .folio { font:14px/1.5 monospace; margin-bottom:24px; }
+      main { border-color:var(--amber); }
+      h1 { font:normal 64px/1 Georgia,serif; text-transform:none; } .folio { color:var(--amber); font:14px/1.5 monospace; margin-bottom:24px; }
+      @media(max-width:480px){ h1 { font-size:46px; } }
       p { line-height:1.6; letter-spacing:0; text-transform:none; }
-      a { display:inline-block; color:#102936; padding-block:12px; }
+      a { display:inline-block; color:var(--amber); padding-block:12px; }
     </style>
   </head>
   <body>

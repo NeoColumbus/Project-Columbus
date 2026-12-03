@@ -43,6 +43,7 @@ async function main() {
         // Configuration-dependent messages were replaced by accurate initial states.
         const updated = new Map([
           ['Print', 'Print Kit'],
+          ['receipts', 'transit research'],
           ['Frequency reallocation served more trips in the model, with a travel-cost trade-off. Frozen research. Not an operating plan.', 'Frequency reallocation served more trips in the model, with a travel-cost trade-off.'],
           ['Drop 001 · Full City Columbus · 8 × 10 in.', 'Drop 001 · Full City Columbus · 8 × 10 in. · Print at actual size.'],
           ['Working paper / research frozen', 'Frozen research'],

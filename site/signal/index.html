@@ -50,9 +50,7 @@
           <h1 id="signal-title">Signal seen.</h1>
 
         </div>
-        <div class="signal-core" aria-hidden="true">
-          <span></span>
-        </div>
+        <img class="dispatch-flag" src="../assets/second-geometry-flag.svg" width="1200" height="800" alt="">
       </section>
 
       <section class="signal-field-card" id="field-card" aria-labelledby="field-card-title">
@@ -60,6 +58,8 @@
           <div class="scan-context" id="scan-context" hidden><p class="kicker" id="scan-context-title"></p><p id="scan-context-copy"></p><a id="scan-context-link" href="../work/">Open the work</a></div>
           <p class="kicker">02 / field card</p>
           <h2 id="field-card-title">Put a place on record.</h2>
+          <p class="field-intro">Our stickers ask a question: what does your block need? Name the place and what you noticed. A photo link is optional.</p>
+          <p class="field-intro">Send a private note to Full City Columbus, or save it for yourself. We check evidence before publishing. This isn&rsquo;t a City Hall service request.</p>
           <details class="field-notes"><summary>About field cards and private review</summary>
           <p class="project-deck">
             Full City Columbus is an independent, open-source civic project.
@@ -83,6 +83,7 @@
           <noscript><style>#inbox-availability,#submit-field-card { display:none }</style><p>Private submission and the card generator require JavaScript. You can still <a href="../#campaigns">open the print kit</a> or <a href="../work/">read the research</a>.</p></noscript>
         </div>
         <form class="field-card-form" aria-label="Field card generator">
+          <div class="note-imprint"><b>Field note</b><span>Columbus, OH</span></div>
           <label>
             Location / Stop / Intersection
             <input id="field-place" name="place" type="text" minlength="3" maxlength="180" placeholder="Street, stop, wall, block, building" />
@@ -115,13 +116,13 @@
           <div class="turnstile-wrap" id="turnstile-wrap" hidden>
             <div id="field-turnstile"></div>
           </div>
+          <div class="final-actions field-send">
+            <button class="button primary" id="submit-field-card" type="submit" disabled aria-describedby="inbox-availability">Checking availability</button>
+          </div>
           <label class="field-output">
             Live card preview
             <textarea id="field-card-output" readonly rows="10"></textarea>
           </label>
-          <div class="final-actions field-send">
-            <button class="button primary" id="submit-field-card" type="submit" disabled aria-describedby="inbox-availability">Checking availability</button>
-          </div>
           <div class="final-actions field-secondary" role="group" aria-label="Save or share a copy">
             <button class="button ghost light" id="copy-field-card" type="button">Copy field card</button>
             <button class="button ghost light" id="share-field-card" type="button">Share field card</button>
@@ -235,7 +236,7 @@
         <a href="../#campaigns">Posters</a>
         <a href="https://github.com/NeoColumbus/Project-Columbus">Repo</a>
       </nav></details>
-    <footer class="site-footer">
+    <footer class="site-footer"><nav class="folio-nav" aria-label="Publication directory"><a href="../">Cover</a><a href="../work/">Research</a><a href="../#campaigns">Print kit</a><a href="../signal/">Field card</a><a href="../proof/">Proof ledger</a></nav>
       <p>
         Built in public. Sources, corrections, and AI use are disclosed.
         <a href="https://github.com/NeoColumbus/Project-Columbus/blob/main/AI_DISCLOSURE.md">AI disclosure</a>.
