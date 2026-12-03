@@ -34,14 +34,7 @@
         <span class="mark-symbol" aria-hidden="true"></span>
         <span>Full City Columbus</span>
       </a>
-      <nav class="nav" aria-label="Signal sections">
-        <a href="../work/">Work</a>
-        <a href="#actions">Act</a>
-        <a href="#field-card">Card</a>
-        <a href="../proof/">Proof</a>
-        <a href="../#campaigns">Posters</a>
-        <a href="https://github.com/NeoColumbus/Project-Columbus">Repo</a>
-      </nav>
+      <nav class="nav" aria-label="Primary navigation"><a href="../">The flag</a><a href="../work/">Research</a><a href="../#places">Places</a><a href="../#campaigns">Print kit</a><a href="../signal/" aria-current="page">Field card</a></nav>
     </header>
 
     <main class="signal-main" id="main-content" tabindex="-1">
@@ -55,16 +48,7 @@
         <div class="signal-hero-copy">
           <p class="kicker">Drop 001 / Scan the signal</p>
           <h1 id="signal-title">Signal seen.</h1>
-          <p class="project-deck">
-            Full City Columbus is an independent, open-source civic project.
-            You found its signal: a demand for a city that feels whole.
-            The research stays public. Name one place that needs work.
-          </p>
-          <p class="declaration">Post the signal. Name the break. Build the body.</p>
-          <div class="hero-actions" aria-label="Signal actions">
-            <a class="button primary" id="scan-action" href="#field-card">Name a place</a>
-            <a class="button ghost" href="../work/">See the work</a>
-          </div>
+
         </div>
         <div class="signal-core" aria-hidden="true">
           <span></span>
@@ -76,17 +60,37 @@
           <div class="scan-context" id="scan-context" hidden><p class="kicker" id="scan-context-title"></p><p id="scan-context-copy"></p><a id="scan-context-link" href="../work/">Open the work</a></div>
           <p class="kicker">02 / field card</p>
           <h2 id="field-card-title">Put a place on record.</h2>
+          <details class="field-notes"><summary>About field cards and private review</summary>
+          <p class="project-deck">
+            Full City Columbus is an independent, open-source civic project.
+            You found its signal: a demand for a city that feels whole.
+            The research stays public. Name one place that needs work.
+          </p>
+          <p class="declaration">Post the signal. Name the break. Build the body.</p>
           <p>
             Name the place and describe the condition. Keep the suggested summary
             or write your own. No campaign copy required.
           </p>
           <p class="lead-note"><strong>LEAD</strong>: place, missing piece, one line. No photo link required. <strong>PROOF</strong>: the same claim with checkable evidence, checked by a maintainer before publication. Sending a card does not put it on the proof wall.</p>
           <p class="lead-note">Reports are screened before anything is published. Submissions begin as leads. Evidence is checked before a lead becomes proof. Keep personal details and secrets out; no visitor profile is created.</p>
+          <div class="hero-actions" aria-label="Signal actions">
+            <a class="button primary" id="scan-action" href="#field-card">Name a place</a>
+            <a class="button ghost" href="../work/">See the work</a>
+          </div>
+          </details>
           <span class="maturity" id="inbox-state">Checking intake</span>
           <p class="lead-note" id="inbox-availability">Checking private intake availability.</p>
           <noscript><style>#inbox-availability,#submit-field-card { display:none }</style><p>Private submission and the card generator require JavaScript. You can still <a href="../#campaigns">open the print kit</a> or <a href="../work/">read the research</a>.</p></noscript>
         </div>
         <form class="field-card-form" aria-label="Field card generator">
+          <label>
+            Location / Stop / Intersection
+            <input id="field-place" name="place" type="text" minlength="3" maxlength="180" placeholder="Street, stop, wall, block, building" />
+          </label>
+          <label>
+            Observation / What's missing?
+            <textarea id="field-break" name="break" rows="4" minlength="3" maxlength="500" placeholder="Describe the condition at this place."></textarea>
+          </label>
           <label>
             Category / Condition
             <select id="field-kind" name="kind">
@@ -95,14 +99,6 @@
               <option>Neighborhood</option>
               <option>Machine</option>
             </select>
-          </label>
-          <label>
-            Location / Stop / Intersection
-            <input id="field-place" name="place" type="text" minlength="3" maxlength="180" placeholder="Street, stop, wall, block, building" />
-          </label>
-          <label>
-            Observation / What's missing?
-            <textarea id="field-break" name="break" rows="4" minlength="3" maxlength="500" placeholder="Describe the condition at this place."></textarea>
           </label>
           <label>
             One-sentence summary
@@ -141,7 +137,7 @@
         </form>
       </section>
 
-      <section class="signal-action-section" id="actions" aria-labelledby="actions-title">
+      <details class="field-reference"><summary>Field guide / ways to participate</summary><section class="signal-action-section" id="actions" aria-labelledby="actions-title">
         <div class="wall-head">
           <p class="kicker">01 / bring back proof</p>
           <h2 id="actions-title">Pick one real place.</h2>
@@ -205,7 +201,7 @@
         </div>
       </section>
 
-      <section class="signal-proof-band" id="proof" aria-labelledby="proof-title">
+      </details><section class="signal-proof-band" id="proof" aria-labelledby="proof-title">
         <p class="kicker">03 / proof path</p>
         <h2 id="proof-title">A lead starts it. Proof holds it.</h2>
         <p class="lead-note">Leads wait for verification. Only checked claims with public evidence reach the wall.</p>
@@ -231,6 +227,14 @@
       </section>
     </main>
 
+    <details class="folio-directory"><summary>Page directory</summary><nav class="folio-links" aria-label="Signal sections">
+        <a href="../work/">Work</a>
+        <a href="#actions">Act</a>
+        <a href="#field-card">Card</a>
+        <a href="../proof/">Proof</a>
+        <a href="../#campaigns">Posters</a>
+        <a href="https://github.com/NeoColumbus/Project-Columbus">Repo</a>
+      </nav></details>
     <footer class="site-footer">
       <p>
         Built in public. Sources, corrections, and AI use are disclosed.

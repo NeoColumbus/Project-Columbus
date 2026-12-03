@@ -83,7 +83,7 @@ const server = http.createServer((req, res) => {
         await page.screenshot({ path: path.join(output, `${route.split('/')[2] || 'home'}-${width}.png`), fullPage: true });
         await page.screenshot({ path: path.join(output, `${route.split('/')[2] || 'home'}-${width}-viewport.png`) });
         if (route === '/site/') {
-          assert.equal(await page.locator('.hero a').count(), 3);
+          assert.equal(await page.locator('.hero a').count(), 2);
           assert.equal(await page.locator('.hero-flag img').getAttribute('src'), 'assets/second-geometry-flag.svg');
           await page.getByText('Other research and source notes',{exact:true}).click();
           const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(r => r.name));
@@ -272,7 +272,9 @@ const server = http.createServer((req, res) => {
     const numbers = await page.locator('.kicker').allTextContents();
     assert.deepEqual(numbers.filter(t => /^\d{2} \//.test(t)).map(t => t.slice(0,2)).sort(), Array.from({ length:17 }, (_,i) => String(i).padStart(2,'0')));
     assert.equal(await page.locator('#slogan-track > span').count(), 9);
-    assert.equal(await page.locator('.hero-links a').first().getAttribute('href'), 'work/');
+    assert.equal(await page.locator('.hero a[download]').getAttribute('href'), 'assets/second-geometry-flag.svg');
+    await page.locator('.plate-next').click();
+    assert.equal(new URL(page.url()).hash, '#earthwork-edition');
     assert.equal(await page.locator('#slogan-track').evaluate(el => getComputedStyle(el).animationName), 'none');
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
     assert.deepEqual(errors, []);
