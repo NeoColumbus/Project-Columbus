@@ -273,10 +273,12 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(numbers.filter(t => /^\d{2} \//.test(t)).map(t => t.slice(0,2)).sort(), Array.from({ length:17 }, (_,i) => String(i).padStart(2,'0')));
     assert.equal(await page.locator('#slogan-track > span').count(), 9);
     assert.equal(await page.locator('.hero a[download]').getAttribute('href'), 'assets/second-geometry-flag.svg');
-    await page.locator('.plate-next').click();
-    assert.equal(new URL(page.url()).hash, '#earthwork-edition');
     assert.equal(await page.locator('#slogan-track').evaluate(el => getComputedStyle(el).animationName), 'none');
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
+    await page.getByRole('link', {name:'Tell us about your block'}).click();
+    assert.equal(new URL(page.url()).pathname, '/site/signal/');
+    assert.equal(new URL(page.url()).hash, '#field-card');
+    assert.ok(await page.locator('#field-place').isVisible());
     assert.deepEqual(errors, []);
     console.log(`public launch checks passed; screenshots: ${output}`);
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

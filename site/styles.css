@@ -3107,13 +3107,12 @@ h1, h2, h3, .brand, .marquee, .hero-stamp, .button, .poster, .word-wall, .hit-li
 /* River edition: a photographic cover, colophon and print specimen. */
 #top .hero { grid-template-columns:minmax(0,1.6fr) minmax(260px,.85fr); grid-template-areas:"copy copy" "note flag"; align-items:center; gap:0 7%; min-height:0; padding:0 5% 32px; background:var(--bone); color:var(--river-navy); border-bottom:1px solid var(--river-navy); }
 #top .hero::before { content:none; }
-#top .hero-copy { grid-area:copy; position:relative; width:auto; margin:0 -5.56% 30px; padding:26px 5% 24px; min-height:clamp(390px,53svh,620px); display:flex; flex-direction:column; align-items:start; justify-content:space-between; color:var(--bone); background:var(--river-navy) var(--hero-image) 50% 20%/cover no-repeat; isolation:isolate; }
-#top .hero-copy::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#061620ad,transparent 64%),linear-gradient(0deg,#06162099,transparent 38%); }
-#top .hero-copy::after { content:""; position:absolute; right:16%; top:0; bottom:0; border-right:1px solid #e8ddc757; pointer-events:none; z-index:-1; }
-#top .hero-copy .kicker,.hero-note .kicker { margin:0; font:700 12px/1.5 Consolas,monospace; letter-spacing:0; color:inherit; }
-#top .hero-copy .kicker { padding-bottom:9px; border-bottom:1px solid #e8ddc799; }
+#top .hero-copy { grid-area:copy; position:relative; width:auto; margin:0 -5.56% 24px; padding:26px 5% 16px; min-height:clamp(370px,55svh,640px); display:flex; flex-direction:column; align-items:start; justify-content:end; color:var(--bone); background:var(--river-navy); isolation:isolate; }
+.cover-photo { position:absolute; inset:0; z-index:-2; }
+.cover-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 6%; display:block; }
+#top .hero-copy::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(32deg,#061620db,transparent 53%); }
 .skyline-credit { align-self:end; font:11px/1.45 Arial,sans-serif; color:var(--bone); padding:2px 5px; background:#061620d9; }
-.hero-note { grid-area:note; } .hero-note .kicker { color:var(--brick); }
+.hero-note { grid-area:note; }
 #top .hero-note .project-deck { max-inline-size:54ch; margin:8px 0; color:inherit; font:normal 23px/1.36 Georgia,serif; text-shadow:none; text-transform:none; text-wrap:pretty; }
 #top .hero-copy h1 { color:var(--bone); text-shadow:none; margin:auto 0 0; }
 #top .hero-copy h1 span { display:block; color:var(--amber); white-space:nowrap; }
@@ -3121,8 +3120,11 @@ h1, h2, h3, .brand, .marquee, .hero-stamp, .button, .poster, .word-wall, .hit-li
 .hero-flag img { display:block; width:100%; height:auto; }
 .hero-flag figcaption { display:grid; gap:5px; font:13px/1.4 Arial,sans-serif; }
 .hero-flag figcaption b { font:700 16px/1.2 Georgia,serif; }
-.flag-file,.plate-next,.edition-essay a { color:var(--river-navy); text-underline-offset:4px; font:700 15px/1.45 Arial,sans-serif; }
-.flag-file,.plate-next { display:inline-flex; align-items:center; gap:7px; min-height:44px; }
+.flag-file,.cover-action,.edition-essay a { color:var(--river-navy); text-underline-offset:4px; font:700 15px/1.45 Arial,sans-serif; }
+.flag-file,.cover-action { display:inline-flex; align-items:center; gap:7px; min-height:44px; }
+.cover-action { text-decoration-thickness:2px; }
+.cover-action:is(:hover,:focus-visible),.flag-file:is(:hover,:focus-visible) { color:#814027; }
+.site-header :focus-visible,#top .hero :focus-visible { outline:3px solid #814027; outline-offset:3px; }
 .flag-file small { color:var(--brick); }
 .earthwork-edition { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:center; gap:7%; background:#fffaf0; color:var(--river-navy); padding:52px 5%; border-top:1px solid var(--bronze); }
 .edition-essay h2 { font-size:44px; line-height:1; }
@@ -3159,7 +3161,8 @@ h1, h2, h3, .brand, .marquee, .hero-stamp, .button, .poster, .word-wall, .hit-li
 .slogan-lines { display:flex; flex-wrap:wrap; gap:8px 20px; padding:16px; border-top:var(--rule); }
 @media(max-width:760px) {
   #top .hero { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "note" "flag"; padding-block:0 20px; gap:16px; }
-  #top .hero-copy { margin-bottom:0; min-height:290px; padding:18px 5% 12px; background-position:57% 20%; }
+  #top .hero-copy { margin-bottom:0; min-height:280px; padding:18px 5% 12px; }
+  .cover-photo img { object-position:60% 20%; }
   #top .hero-copy h1 span { display:block; }
   .skyline-credit { margin-top:12px; font-size:11px; }
   #top .hero h1 { font-size:54px; }

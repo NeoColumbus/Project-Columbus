@@ -54,12 +54,17 @@
     <main id="top" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="kicker">Open-source civic myth / Columbus, Ohio</p>
+          <picture class="cover-photo">
+            <source media="(max-width:600px)" type="image/webp" srcset="assets/neo-columbus-hero-mobile.webp">
+            <source media="(max-width:600px)" srcset="assets/neo-columbus-hero-mobile.jpg">
+            <source type="image/webp" srcset="assets/neo-columbus-hero.webp">
+            <img src="assets/neo-columbus-hero.jpg" width="1537" height="1023" fetchpriority="high" alt="Downtown Columbus across the Scioto River at dusk.">
+          </picture>
           <h1 id="hero-title">No more <span>half-city.</span></h1>
           <small class="skyline-credit">Photo-based Columbus skyline edit. Source: puroticorico, CC BY 2.0.</small>
         </div>
-        <div class="hero-note"><p class="kicker">Earthwork Futurism</p><p class="project-deck">Columbus can feel like a dozen towns that happen to share a name. We started with a flag to give those neighborhoods something in common. We study the buses and collect notes from the street to give residents a case they can take to City Hall.</p>
-          <a class="plate-next" href="#earthwork-edition">Earthwork Futurism ↓</a></div>
+        <div class="hero-note"><p class="project-deck">Columbus can feel like a dozen towns that share a name. We make art for the whole city, study the buses between neighborhoods, and collect street notes residents can take to City Hall.</p>
+          <a class="cover-action" href="signal/#field-card">Tell us about your block <span aria-hidden="true">&rarr;</span></a></div>
         <figure class="hero-flag"><img src="assets/second-geometry-flag.svg" width="1200" height="800" alt="Second Geometry flag"><figcaption><b>Second Geometry</b><span>Proposed civic flag / Columbus</span><a class="flag-file" href="assets/second-geometry-flag.svg" download>Download the flag <small>SVG</small></a></figcaption></figure>
       </section>
       <section class="receipts-section" id="receipts" aria-labelledby="receipts-title">
@@ -119,6 +124,8 @@
           </dialog>
           <script src="print-viewer.js" defer></script>
 <details class="edition-fold"><summary>Design plates and campaign notes</summary>
+        <p class="kicker">Open-source civic myth / Columbus, Ohio</p>
+        <a href="#earthwork-edition">How the earthworks shaped the flag</a>
         <div class="exhibition">
           <a href="assets/earthwork-futurism-poster.svg"><img src="assets/earthwork-futurism-poster.svg" alt="Old Ground New Machine poster"><span>Earthwork Futurism / View poster</span></a>
           <a href="assets/second-geometry-flag.svg"><img src="assets/second-geometry-flag.svg" alt="Second Geometry city flag"><span>Second Geometry / View flag</span></a>
