@@ -2,7 +2,9 @@
 
 <!-- HUMAN NOTE: This is the design soul file. Use the references as energy, not imitation. Do not copy protected logos, mascots, or poster systems. Build an original civic language from Columbus, Ohio, ancient geometry, transit, water, power, and public myth. -->
 
-Earthwork Futurism is the house style.
+Earthwork Futurism is a proposal for a new civic identity for Columbus. A corporate test kitchen wants this place to tell it something about everywhere else. A football Saturday gives people colors to wear together. The question for this project is what we wear, fly, and recognize as ours the other six days of the week.
+
+Start with what belongs to this place: earthworks built in this region long before the city was named, the meeting of the Scioto and Olentangy, the streets people take home. A good design should say Columbus even when the word is missing.
 
 Old ground.
 New machine.
