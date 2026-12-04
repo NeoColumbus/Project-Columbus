@@ -1028,6 +1028,8 @@ h1 {
   grid-column: 1 / -1;
   max-width: 1120px;
 }
+.aesthetic-purpose { max-width:54ch; color:var(--bone); font:normal 20px/1.5 Georgia,serif; }
+.edition-essay .manual-link { display:block; width:fit-content; margin-top:10px; }
 
 .aesthetic-section h2 {
   max-width: 12ch;
